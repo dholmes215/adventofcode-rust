@@ -5,6 +5,9 @@
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 //
 #![feature(step_trait)]
+
+mod matrix;
+
 use crate::aoc::SolutionResult;
 
 pub mod aoc {
