@@ -12,7 +12,7 @@ mod year2021;
 mod year2022;
 mod year2024;
 mod year2025;
-// mod year2026;
+mod year2026;
 
 fn main() {
     // {
@@ -388,15 +388,15 @@ fn main() {
     //     println!("2025 Day 12 Part 2: {}", result.b);
     //     println!("Time: {:?}", finish.duration_since(start));
     // }
-    // {
-    //     let mut input_bytes = fs::read("data/2026/01.txt").unwrap();
-    //     input_bytes.retain(|&x| x != b'\r');
-    //     let input = std::str::from_utf8(&input_bytes).unwrap();
-    //     let start = std::time::SystemTime::now();
-    //     let result = year2026::day01::day01(input);
-    //     let finish = std::time::SystemTime::now();
-    //     println!("2026 Day 01 Part 1: {}", result.a);
-    //     println!("2026 Day 01 Part 2: {}", result.b);
-    //     println!("Time: {:?}", finish.duration_since(start));
-    // }
+    {
+        let mut input_bytes = fs::read("data/2026/01.txt").unwrap();
+        input_bytes.retain(|&x| x != b'\r');
+        let input = std::str::from_utf8(&input_bytes).unwrap();
+        let start = std::time::SystemTime::now();
+        let result = year2026::day01::day01(input);
+        let finish = std::time::SystemTime::now();
+        println!("2026 Day 01 Part 1: {}", result.a);
+        println!("2026 Day 01 Part 2: {}", result.b);
+        println!("Time: {:?}", finish.duration_since(start));
+    }
 }
