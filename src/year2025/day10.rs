@@ -19,7 +19,7 @@ struct Machine<'a> {
     lights: LightSet,
     buttons: Vec<LightSet>,
     buttons_matrix: DMatrix<i16>,
-    joltages: [u16; 10],
+    joltages: Vec<u16>,
 }
 
 impl<'a> Machine<'a> {
@@ -51,13 +51,13 @@ impl<'a> Machine<'a> {
         best.unwrap()
     }
 
-    fn solve_part2(&mut self) -> u32 {
+    fn solve_part2(&self) -> u32 {
         let mut best: Option<u32> = None;
 
         print_matrix(&self.buttons_matrix);
 
         // Convert to reduced row echelon form
-        self.buttons_matrix
+        // self.buttons_matrix
 
         best.unwrap()
     }
@@ -73,10 +73,7 @@ impl<'a> From<&'a str> for Machine<'a> {
             set_bit(&mut lights, i, c == '#');
         }
 
-        let mut joltages = [0u16; 10];
-        for (i, c) in c.split(',').enumerate() {
-            joltages[i] = c.parse::<u16>().unwrap();
-        }
+        let mut joltages = c.split(',').map(|s| s.parse::<u16>().unwrap()).collect_vec();
 
         let buttons = buttons_from_str(b);
 
@@ -156,6 +153,12 @@ pub fn day10(input: &str) -> SolutionResult {
             .max()
             .unwrap()
     );
+
+    for (i, m) in machines.iter().enumerate() {
+        println!("Machine {}: {} buttons, {} joltages", i, m.buttons.len(), m.joltages.len());
+    }
+
+    machines[0].solve_part2();
 
     let b = machines.iter().map(Machine::solve_part2).sum::<u32>();
 
