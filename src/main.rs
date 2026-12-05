@@ -421,15 +421,26 @@ fn main() {
     //     println!("2026 Day 03 Part 2: {}", result.b);
     //     println!("Time: {:?}", finish.duration_since(start));
     // }
+    // {
+    //     let mut input_bytes = fs::read("data/2026/04.txt").unwrap();
+    //     input_bytes.retain(|&x| x != b'\r');
+    //     let input = std::str::from_utf8(&input_bytes).unwrap();
+    //     let start = std::time::SystemTime::now();
+    //     let result = year2026::day04::day04(input);
+    //     let finish = std::time::SystemTime::now();
+    //     println!("2026 Day 04 Part 1: {}", result.a);
+    //     println!("2026 Day 04 Part 2: {}", result.b);
+    //     println!("Time: {:?}", finish.duration_since(start));
+    // }
     {
-        let mut input_bytes = fs::read("data/2026/04.txt").unwrap();
+        let mut input_bytes = fs::read("data/2026/05.txt").unwrap();
         input_bytes.retain(|&x| x != b'\r');
         let input = std::str::from_utf8(&input_bytes).unwrap();
         let start = std::time::SystemTime::now();
-        let result = year2026::day04::day04(input);
+        let result = year2026::day05::day05(input);
         let finish = std::time::SystemTime::now();
-        println!("2026 Day 04 Part 1: {}", result.a);
-        println!("2026 Day 04 Part 2: {}", result.b);
+        println!("2026 Day 05 Part 1: {}", result.a);
+        println!("2026 Day 05 Part 2: {}", result.b);
         println!("Time: {:?}", finish.duration_since(start));
     }
 }
