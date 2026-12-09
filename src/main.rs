@@ -6,10 +6,10 @@
 
 use std::fs;
 
-mod year2021;
-mod year2022;
-mod year2024;
-mod year2025;
+// mod year2021;
+// mod year2022;
+// mod year2024;
+// mod year2025;
 mod year2026;
 
 fn main() {
